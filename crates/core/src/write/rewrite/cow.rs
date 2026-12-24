@@ -224,7 +224,7 @@ pub(super) async fn rewrite(
         return Err(error);
     }
 
-    let instant_time_millis = crate::write::metadata::instant_millis(&table.hudi_configs, instant);
+    let instant_time_millis = crate::write::metadata::instant_millis(&table.hudi_configs, instant)?;
     let rli_entries = {
         let mut entries = if batch.num_rows() > 0 && is_record_index_enabled(table) {
             hoodie_keys_for_batch(&table.hudi_configs, batch, Some(instant))?
@@ -1083,7 +1083,7 @@ pub(super) async fn commit_merge_plans(
     // replacing the driver's entry for a key an upsert delete marker removed.
     if rli_enabled {
         let instant_time_millis =
-            crate::write::metadata::instant_millis(&table.hudi_configs, instant);
+            crate::write::metadata::instant_millis(&table.hudi_configs, instant)?;
         let removed: HashSet<&str> = outputs
             .iter()
             .flat_map(|output| output.rli_deletes.iter().map(|(key, _)| key.as_str()))
